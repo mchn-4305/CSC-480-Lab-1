@@ -60,15 +60,30 @@ class WizardDFS(WizardSearchAgent):
     def is_goal(self, state: SearchState) -> bool:
         return state.wizard_loc == state.portal_loc
 
+# Choose the next DFS node to expand.
+# If it is the goal, store the solution path as the agent's plan.
+# Otherwise, return it in GameState form for successor generation.
     def next_search_expansion(self) -> GameState | None:
-        # TODO: YOUR CODE HERE
-        raise NotImplementedError
+        if not self.search_stack:
+            return None
+        current_search_state = self.search_stack.pop()
+        if self.is_goal(current_search_state):
+            self.plan = list(reversed(self.paths[current_search_state]))
+            return None
+        return self.search_to_game(current_search_state)
 
+# Handle one DFS successor.
+# Skip already-visited states, otherwise store its path and add it to the DFS frontier.
     def process_search_expansion(
         self, source: GameState, target: GameState, action: WizardMoves
     ) -> None:
-        # TODO: YOUR CODE HERE
-        raise NotImplementedError
+        source_search_state = self.game_to_search(source)
+        target_search_state = self.game_to_search(target)
+
+        if target_search_state in self.paths:
+            return
+        self.paths[target_search_state] = self.paths[source_search_state] + [action]
+        self.search_stack.append(target_search_state)
 
 
 class WizardBFS(WizardSearchAgent):
@@ -116,15 +131,30 @@ class WizardBFS(WizardSearchAgent):
     def is_goal(self, state: SearchState) -> bool:
         return state.wizard_loc == state.portal_loc
 
+# Choose the next BFS node to expand in FIFO order.
+# If it is the goal, store the solution path as the agent's plan.
+# Otherwise, return it in GameState form for successor generation.
     def next_search_expansion(self) -> GameState | None:
-        # TODO: YOUR CODE HERE
-        raise NotImplementedError
+        if not self.search_stack:
+            return None
+        current_search_state = self.search_stack.pop(0)
+        if self.is_goal(current_search_state):
+            self.plan = list(reversed(self.paths[current_search_state]))
+            return None
+        return self.search_to_game(current_search_state)
 
+# Handle one BFS successor.
+# Skip already-visited states, otherwise store its path and add it to the BFS frontier.
     def process_search_expansion(
         self, source: GameState, target: GameState, action: WizardMoves
     ) -> None:
-        # TODO: YOUR CODE HERE
-        raise NotImplementedError
+        source_search_state = self.game_to_search(source)
+        target_search_state = self.game_to_search(target)
+
+        if target_search_state in self.paths:
+            return
+        self.paths[target_search_state] = self.paths[source_search_state] + [action]
+        self.search_stack.append(target_search_state)
 
 
 class WizardAstar(WizardSearchAgent):
