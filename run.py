@@ -30,18 +30,18 @@ parser = argparse.ArgumentParser()
 parser.add_argument(
     "--agent",
     type=str,
-    default="dfs",
+    default="alphabeta",
     help="Search Agents: dfs, bfs, ucs, astar, crystal, suboptimal, greedy, minimax, expectimax, alphabeta",
 )
 
 parser.add_argument(
     "--goblin",
     type=str,
-    default="lazy",
+    default="random",
     help="Goblin Agents: lazy, random, greedy",
 )
 
-parser.add_argument("--map", type=str, default="dungeon", help="Map name")
+parser.add_argument("--map", type=str, default="arena", help="Map name")
 
 
 parser.add_argument("--speed", type=float, default=10, help="Moves per second")
